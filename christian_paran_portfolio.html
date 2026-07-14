@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian C. Paran — Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root{
+  --forest:#16302A;
+  --forest-dark:#0D1F1A;
+  --ivory:#EFE6D2;
+  --ivory-line:#CBB98F;
+  --ink:#22303F;
+  --brass:#A9834E;
+  --brass-dark:#8A6A3D;
+  --rust:#A23E28;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--forest);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+  color:var(--ink);
+  font-family:'Lora', serif;
+  line-height:1.5;
+}
+
+/* ---------- side index tabs ---------- */
+.tabs{
+  position:fixed;
+  top:0;
+  left:0;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  z-index:50;
+  padding-top:60px;
+}
+.tabs a{
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  background:var(--brass);
+  color:var(--forest-dark);
+  font-family:'Courier Prime', monospace;
+  font-weight:700;
+  letter-spacing:0.12em;
+  font-size:13px;
+  padding:16px 8px;
+  text-decoration:none;
+  border-bottom:1px solid rgba(0,0,0,0.15);
+  transition:background 0.2s, padding-left 0.2s;
+}
+.tabs a:hover, .tabs a.active{
+  background:var(--ivory);
+  padding-left:12px;
+}
+
+/* ---------- layout ---------- */
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+  padding:0 24px 100px 70px;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:90px 0 50px 0;
+  color:var(--ivory);
+}
+.hero .callnumber{
+  font-family:'Courier Prime', monospace;
+  font-size:13px;
+  letter-spacing:0.15em;
+  color:var(--brass);
+  border:1px solid var(--brass);
+  display:inline-block;
+  padding:6px 10px;
+  margin-bottom:22px;
+}
+.hero h1{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:52px;
+  margin:0 0 8px 0;
+  line-height:1.05;
+}
+.hero .subtitle{
+  font-family:'Lora', serif;
+  font-size:17px;
+  color:#D9CFB3;
+  margin:0 0 18px 0;
+}
+.hero .contact-line{
+  font-family:'Courier Prime', monospace;
+  font-size:13px;
+  color:#B7AF95;
+  letter-spacing:0.02em;
+}
+
+/* ---------- section labels ---------- */
+.section-label{
+  font-family:'Courier Prime', monospace;
+  font-size:12px;
+  letter-spacing:0.2em;
+  color:var(--brass);
+  margin:56px 0 18px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.section-label::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:rgba(169,131,78,0.4);
+}
+
+/* ---------- catalog card ---------- */
+.card{
+  background:var(--ivory);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 27px, var(--ivory-line) 28px
+  );
+  position:relative;
+  padding:34px 30px 26px 30px;
+  margin-bottom:22px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.28);
+  border:1px solid rgba(0,0,0,0.08);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--forest-dark);
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.5);
+}
+.card .callno{
+  font-family:'Courier Prime', monospace;
+  font-size:12px;
+  font-weight:700;
+  color:var(--forest-dark);
+  background:var(--brass);
+  display:inline-block;
+  padding:3px 8px;
+  margin-bottom:14px;
+  letter-spacing:0.05em;
+}
+.card p{
+  margin:0 0 6px 0;
+  font-size:15.5px;
+}
+.card ul{
+  margin:8px 0 0 0;
+  padding-left:20px;
+}
+.card li{
+  margin-bottom:6px;
+  font-size:15px;
+}
+
+/* stacked, slightly rotated experience cards */
+.stack .card{ transition: transform 0.25s ease; }
+.stack .card:nth-child(odd){ transform:rotate(-0.6deg); }
+.stack .card:nth-child(even){ transform:rotate(0.5deg); }
+.stack .card:hover{ transform:rotate(0deg) translateY(-2px); }
+
+.card .role{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:19px;
+  color:var(--forest-dark);
+}
+.card .meta{
+  font-family:'Courier Prime', monospace;
+  font-size:12.5px;
+  color:#6b5d3f;
+  margin-bottom:10px;
+}
+
+/* ---------- profile card ---------- */
+.profile-card p{
+  font-size:16px;
+  color:#2c3b2f;
+}
+
+/* ---------- tracings / skills ---------- */
+.tracings{
+  background:var(--ivory);
+  padding:26px 30px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.28);
+  border:1px solid rgba(0,0,0,0.08);
+}
+.tracings .label{
+  font-family:'Courier Prime', monospace;
+  font-size:12px;
+  color:var(--brass-dark);
+  letter-spacing:0.1em;
+  margin-bottom:14px;
+}
+.tracings ol{
+  list-style:none;
+  counter-reset:tracing;
+  margin:0;
+  padding:0;
+}
+.tracings li{
+  counter-increment:tracing;
+  font-family:'Lora', serif;
+  font-size:15.5px;
+  padding:6px 0;
+  border-bottom:1px dashed var(--ivory-line);
+}
+.tracings li::before{
+  content: counter(tracing, upper-roman) ".  ";
+  font-family:'Courier Prime', monospace;
+  color:var(--brass-dark);
+  font-weight:700;
+}
+
+/* ---------- certification stamps ---------- */
+.certs{ display:flex; flex-direction:column; gap:16px; }
+.stamp-card{
+  background:var(--ivory);
+  padding:22px 26px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.28);
+  border:1px solid rgba(0,0,0,0.08);
+  position:relative;
+  overflow:hidden;
+}
+.stamp-card .stamp{
+  position:absolute;
+  right:18px;
+  top:18px;
+  border:2px solid var(--rust);
+  color:var(--rust);
+  font-family:'Courier Prime', monospace;
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:0.08em;
+  padding:4px 8px;
+  transform:rotate(8deg);
+  opacity:0.85;
+}
+.stamp-card .title{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:16.5px;
+  color:var(--forest-dark);
+  max-width:78%;
+}
+.stamp-card .issuer{
+  font-family:'Courier Prime', monospace;
+  font-size:12.5px;
+  color:#6b5d3f;
+  margin-top:6px;
+}
+
+/* ---------- date due slip / contact ---------- */
+.slip{
+  background:var(--ivory);
+  box-shadow:0 8px 18px rgba(0,0,0,0.28);
+  border:1px solid rgba(0,0,0,0.08);
+}
+.slip .slip-head{
+  font-family:'Courier Prime', monospace;
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:0.15em;
+  text-align:center;
+  padding:12px;
+  background:var(--forest-dark);
+  color:var(--ivory);
+}
+.slip table{
+  width:100%;
+  border-collapse:collapse;
+}
+.slip td{
+  font-family:'Courier Prime', monospace;
+  font-size:14px;
+  padding:14px 22px;
+  border-bottom:1px dashed var(--ivory-line);
+}
+.slip td.k{
+  color:var(--brass-dark);
+  font-weight:700;
+  width:130px;
+}
+.slip tr:last-child td{ border-bottom:none; }
+.slip .status{
+  padding:16px 22px;
+  font-family:'Lora', italic;
+  font-size:15px;
+  color:#2c3b2f;
+}
+
+footer{
+  text-align:center;
+  color:#8b9a8f;
+  font-family:'Courier Prime', monospace;
+  font-size:11.5px;
+  letter-spacing:0.08em;
+  padding:40px 0 0 0;
+}
+
+@media (max-width:700px){
+  .tabs{
+    position:sticky;
+    flex-direction:row;
+    height:auto;
+    padding-top:0;
+    overflow-x:auto;
+    top:0;
+  }
+  .tabs a{
+    writing-mode:horizontal-tb;
+    transform:none;
+    white-space:nowrap;
+    padding:12px 14px;
+    border-bottom:none;
+    border-right:1px solid rgba(0,0,0,0.15);
+  }
+  .wrap{ padding:0 18px 80px 18px; }
+  .hero{ padding-top:20px; }
+  .hero h1{ font-size:38px; }
+  .stamp-card .title{ max-width:100%; }
+  .stamp-card .stamp{ position:static; display:inline-block; margin-top:10px; transform:rotate(0); }
+}
+</style>
+</head>
+<body>
+
+<nav class="tabs" id="tabs">
+  <a href="#profile" data-target="profile">PROFILE</a>
+  <a href="#experience" data-target="experience">EXPERIENCE</a>
+  <a href="#skills" data-target="skills">SKILLS</a>
+  <a href="#certifications" data-target="certifications">CERTS</a>
+  <a href="#contact" data-target="contact">CONTACT</a>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="callnumber">020.92 PAR</div>
+    <h1>Paran, Christian&nbsp;C.</h1>
+    <p class="subtitle">Library &amp; Administrative Support&nbsp;·&nbsp;Customer Service&nbsp;·&nbsp;Basic Web Design</p>
+    <p class="contact-line">Sta. Lucia, Pagadian City &nbsp;|&nbsp; 0945 203 0320 &nbsp;|&nbsp; christiancparan@gmail.com</p>
+  </header>
+
+  <section id="profile">
+    <div class="section-label">PROFILE</div>
+    <div class="card profile-card">
+      <p>Detail-oriented professional with hands-on experience in library and records management, retail and inventory operations, customer service, and basic web design.</p>
+      <p>Skilled at organizing information systems, maintaining accurate records, and keeping operations running smoothly under pressure. A fast learner who takes ownership of tasks and adapts quickly — comfortable working solo or as part of a team.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-label">EXPERIENCE</div>
+    <div class="stack">
+
+      <div class="card">
+        <div class="callno">020 · LIB 2025–</div>
+        <div class="role">Library Staff</div>
+        <div class="meta">Yllana Bay View College Inc.</div>
+        <ul>
+          <li>Maintain and update library records and cataloging systems, keeping borrowing records accurate.</li>
+          <li>Assist students, teachers, and visitors with resource searches and inquiries.</li>
+          <li>Monitor collection condition and flag overdue or damaged materials.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="callno">020 · PRA 2024–25</div>
+        <div class="role">Library Practicum</div>
+        <div class="meta">Saint Columban College · Holy Child Academy · Sangguniang Panlalawigan, Zamboanga del Sur</div>
+        <ul>
+          <li>One-year practicum across three institutions covering cataloging, circulation, and records management.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="callno">650 · INV 2023–24</div>
+        <div class="role">Sales Assistant / Inventory Clerk</div>
+        <div class="meta">PCPORTAL Computer Store</div>
+        <ul>
+          <li>Assisted customers with product inquiries and purchases while keeping inventory records organized.</li>
+          <li>Monitored stock levels and recorded incoming deliveries.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="callno">651 · UTL 2023–24</div>
+        <div class="role">Utility / Messenger Staff</div>
+        <div class="meta">PCPORTAL Computer Store</div>
+        <ul>
+          <li>Handled store errands including order delivery and liaison tasks.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="callno">641.5 · F&amp;B 2022–23</div>
+        <div class="role">Fryman</div>
+        <div class="meta">Jollibee</div>
+        <ul>
+          <li>Prepared food to standard in a fast-paced kitchen, maintaining consistency during peak hours.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="callno">004 · TEC 2015–19</div>
+        <div class="role">Computer Shop Personnel</div>
+        <div class="meta">Net Portal Computer Shop</div>
+        <ul>
+          <li>Managed daily shop operations, including hardware/software troubleshooting and maintenance.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-label">SUBJECT HEADINGS</div>
+    <div class="tracings">
+      <div class="label">— tracings —</div>
+      <ol>
+        <li>Records &amp; Cataloging Management</li>
+        <li>Inventory &amp; Stock Monitoring</li>
+        <li>Customer Service</li>
+        <li>Basic Web Design</li>
+        <li>MS Office — Word, PowerPoint, Excel</li>
+        <li>Problem Solving &amp; Adaptability</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-label">CERTIFICATIONS</div>
+    <div class="certs">
+      <div class="stamp-card">
+        <div class="stamp">VERIFIED</div>
+        <div class="title">Conservation of Paper-Based Collections through Environmental Assessment &amp; Deacidification</div>
+        <div class="issuer">National Library of the Philippines — August 2025</div>
+      </div>
+      <div class="stamp-card">
+        <div class="stamp">VERIFIED</div>
+        <div class="title">Website Design Training — 8 Hours</div>
+        <div class="issuer">Certificate of Completion — August 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label">CONTACT</div>
+    <div class="slip">
+      <div class="slip-head">— DATE DUE —</div>
+      <table>
+        <tr><td class="k">EMAIL</td><td>christiancparan@gmail.com</td></tr>
+        <tr><td class="k">PHONE</td><td>0945 203 0320</td></tr>
+        <tr><td class="k">LOCATION</td><td>Sta. Lucia, Pagadian City, Zamboanga del Sur</td></tr>
+      </table>
+      <div class="status">Available for full-time roles and freelance projects in admin support, data entry, records management, and basic web design/edits.</div>
+    </div>
+  </section>
+
+  <footer>END OF RECORD — THANK YOU FOR BROWSING THIS CATALOG</footer>
+
+</div>
+
+<script>
+  const links = document.querySelectorAll('.tabs a');
+  const sections = Array.from(links).map(l => document.getElementById(l.dataset.target));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`.tabs a[data-target="${entry.target.id}"]`);
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: "-40% 0px -50% 0px" });
+
+  sections.forEach(s => { if (s) observer.observe(s); });
+</script>
+
+</body>
+</html>
